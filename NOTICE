@@ -1,0 +1,14 @@
+CHRONO Stopwatch — attribution and licensing notice
+
+This repository was supplied as a small HTML/CSS/JavaScript stopwatch project
+whose README referenced the dwyl/stopwatch project:
+https://github.com/dwyl/stopwatch
+
+The current interface, styling, stopwatch logic, SVG artwork, and documentation
+have been substantially rewritten for this delivery. The upstream repository
+did not display a license file or a declared license in the repository view
+checked when this package was prepared. The MIT license in this repository
+applies to the new work authored for this delivery; it does not grant rights
+in any third-party material that may remain from the supplied starter archive.
+Please obtain permission from the relevant rights holder before reusing any
+upstream material not covered by an explicit license.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="A precision-inspired digital stopwatch. Start, pause, resume, and record laps.">
+  <title>Chrono — Precision Stopwatch</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Chrono home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="10"/><path d="M13 3h6M16 7V3M23.5 9.5l2-2"/></svg></span>
+        <span>CHRONO<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> PRECISION TIMEKEEPING</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR TIME, UNDER CONTROL</div>
+      <h1 id="page-title">Every second <span>counts.</span></h1>
+      <p class="intro">A clean, focused stopwatch built for your next personal best.</p>
+
+      <section class="watch-card" aria-label="Stopwatch">
+        <div class="watch-topline">
+          <span class="watch-model">CHRONO <span>·</span> DIGITAL</span>
+          <span class="status"><span class="status-dot" id="status-dot"></span><span id="status-text">READY</span></span>
+        </div>
+
+        <div class="watch-face" id="watch-face">
+          <svg class="dial-art" viewBox="0 0 560 300" role="img" aria-label="Animated stopwatch dial decoration">
+            <defs><linearGradient id="dialStroke" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#35e0c1"/><stop offset="1" stop-color="#8a78ff"/></linearGradient></defs>
+            <circle class="dial-ring ring-one" cx="280" cy="150" r="124"/><circle class="dial-ring ring-two" cx="280" cy="150" r="137"/>
+            <g class="dial-ticks" transform="translate(280 150)">
+              <path d="M0 -132v10 M0 122v10 M-132 0h10 M122 0h10 M93 -93l-7 7 M-100 100l-7 7 M93 93l-7 -7 M-100 -100l-7 -7"/>
+            </g>
+            <circle class="dial-orbit" cx="280" cy="150" r="112"/>
+          </svg>
+          <div class="digital-display" role="timer" aria-live="off" aria-label="Elapsed time">
+            <div class="time-row">
+              <div class="time-unit"><span class="digits" id="hours">00</span><span class="unit-label">HOURS</span></div>
+              <span class="time-separator">:</span>
+              <div class="time-unit"><span class="digits" id="minutes">00</span><span class="unit-label">MINUTES</span></div>
+              <span class="time-separator">:</span>
+              <div class="time-unit"><span class="digits" id="seconds">00</span><span class="unit-label">SECONDS</span></div>
+              <span class="time-separator decimal">.</span>
+              <div class="time-unit centi-unit"><span class="digits centi" id="centiseconds">00</span><span class="unit-label">1/100</span></div>
+            </div>
+          </div>
+          <div class="watch-caption"><span class="caption-line"></span> ELAPSED TIME <span class="caption-line"></span></div>
+        </div>
+
+        <div class="controls" aria-label="Stopwatch controls">
+          <button class="control-btn secondary" id="lap-btn" type="button" disabled><span class="btn-icon">＋</span> LAP</button>
+          <button class="control-btn primary" id="start-btn" type="button"><span class="play-icon" aria-hidden="true"></span><span id="start-label">START</span></button>
+          <button class="control-btn secondary" id="reset-btn" type="button" disabled><span class="reset-icon" aria-hidden="true">↻</span> RESET</button>
+        </div>
+        <div class="keyboard-hint"><kbd>SPACE</kbd> start / pause <span>·</span> <kbd>L</kbd> record lap <span>·</span> <kbd>R</kbd> reset</div>
+      </section>
+
+      <section class="laps-section" aria-labelledby="laps-title">
+        <div class="laps-heading"><div><span class="section-kicker">YOUR SESSION</span><h2 id="laps-title">Lap history</h2></div><span class="lap-count" id="lap-count">00 LAPS</span></div>
+        <div class="laps-table-wrap">
+          <table class="laps-table"><thead><tr><th scope="col">LAP</th><th scope="col">LAP TIME</th><th scope="col">TOTAL TIME</th></tr></thead><tbody id="laps-body"><tr class="empty-row" id="empty-row"><td colspan="3"><span class="empty-icon">◷</span> Your laps will appear here</td></tr></tbody></table>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer"><span>DESIGNED TO KEEP YOU IN FLOW.</span><span>BUILT WITH <span class="heart">♥</span> & JAVASCRIPT</span></footer>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>
